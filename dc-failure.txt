@@ -1,0 +1,12 @@
+Drill: the Dublin HQ domain controller (DC1) fails
+  FAULT: samba on DC1 stopped (DC, DNS and Kerberos at HQ are down)
+  PASS  DC1 no longer answers DNS
+  PASS  HQ PC can still log on (fails over to DC2 in Cork)  (15.0 s, ticket issued)
+  PASS  Cork PC logons unaffected  (0.0 s)
+  change made during the outage: new account 'outage47291' created on DC2
+  RESTORE: DC1 started again
+  DC1 back and replicating after 1.4 s
+  PASS  DC1 caught up: account created during the outage is now on DC1
+  PASS  HQ logons back on DC1  (0.0 s)
+
+RESULT: logons survived the DC failure and DC1 resynchronised

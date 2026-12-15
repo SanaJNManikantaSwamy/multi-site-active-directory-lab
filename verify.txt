@@ -1,0 +1,26 @@
+AD DNS (clients find domain controllers through SRV records)
+  PASS  domain-wide LDAP SRV lists both DCs  (0 100 389 dc1.corp.lab.local. 0 100 389 dc2.corp.lab.local.)
+  PASS  site DUBLIN-HQ -> DC1 only  (0 100 389 dc1.corp.lab.local.)
+  PASS  site CORK-BRANCH -> DC2 only (Cork logons stay local)  (0 100 389 dc2.corp.lab.local.)
+  PASS  Kerberos SRV records published
+Sites, subnets and replication
+  PASS  both AD sites exist  (DUBLIN-HQ, CORK-BRANCH)
+  PASS  subnet 10.20.0.0/24 mapped to CORK-BRANCH
+  PASS  DC2 inbound replication from DUBLIN-HQ\DC1 healthy  (1 partition(s) replicating, 0 consecutive failures)
+  PASS  users created on DC1 are on DC2 in the right OUs  (Cork OU 3, Dublin OU 4)
+  PASS  account created at Cork (DC2) replicates to HQ (DC1)  (cork.new47272)
+Policy
+  PASS  password policy on DC2: min length 14, complexity on, lockout after 5
+  PASS  GPOs present on DC2  (5 GPOs)
+  PASS  'Users - Cork drive maps' linked to OU=Cork
+  PASS  GPO files readable from DC2's SYSVOL share  (5 policy folders)
+DHCP (each office gets addresses and its local DC first)
+  PASS  hq-pc: lease 10.10.0.100, gateway 10.10.0.1, DNS 10.10.0.5 10.20.0.5
+  PASS  cork-pc: lease 10.20.0.100, gateway 10.20.0.1, DNS 10.20.0.5 10.10.0.5
+Logons from the client PCs
+  PASS  hq-pc: Kerberos logon as svc.labtest  (0.0 s, ticket issued)
+  PASS  cork-pc: Kerberos logon as svc.labtest  (0.0 s, ticket issued)
+  PASS  cork-pc: authenticated LDAP directory query to DC2  (11 user objects)
+  PASS  wrong password is rejected
+
+RESULT: all checks passed
